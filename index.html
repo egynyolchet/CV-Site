@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fejes Dominik Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* ── JS SHOWCASE SECTION ── */
+        #showcase-app {
+            background: #111c24;
+            color: #ecf0f1;
+            font-family: 'Courier New', monospace;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #2a3d4d;
+        }
+        #showcase-app .tabs {
+            display: flex;
+            background: #1a252f;
+            border-bottom: 1px solid #2a3d4d;
+        }
+        #showcase-app .tab {
+            flex: 1;
+            padding: 11px 6px;
+            text-align: center;
+            font-size: 10px;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            color: #7a9aaa;
+            border: none;
+            background: transparent;
+            transition: color .2s, border-bottom .2s;
+            border-bottom: 2px solid transparent;
+            font-family: 'Courier New', monospace;
+        }
+        #showcase-app .tab.active { color: #588157; border-bottom: 2px solid #588157; }
+        #showcase-app .panel { display: none; }
+        #showcase-app .panel.active { display: block; }
+
+        /* Particle panel */
+        #particleCanvas { display: block; width: 100%; height: 280px; cursor: crosshair; }
+        .p-controls {
+            display: flex; gap: 8px; padding: 10px 14px;
+            background: #1a252f; flex-wrap: wrap; align-items: center;
+        }
+        .p-controls label { font-size: 10px; color: #7a9aaa; }
+        .p-controls input[type=range] { width: 80px; accent-color: #588157; }
+        .p-controls button {
+            font-size: 10px; padding: 4px 10px;
+            background: transparent; border: 1px solid #588157;
+            color: #588157; cursor: pointer; border-radius: 4px;
+            letter-spacing: 1px; transition: background .2s;
+            font-family: 'Courier New', monospace;
+        }
+        .p-controls button:hover { background: #588157; color: #fff; }
+        #pStat { font-size: 10px; color: #7a9aaa; margin-left: auto; }
+
+        /* Terminal panel */
+        #showcase-app #panel-terminal.active { display: flex; }
+        .term-sidebar {
+            width: 180px; flex-shrink: 0;
+            background: #0d1e2b; border-right: 1px solid #1e3040;
+            padding: 14px; display: flex; flex-direction: column; gap: 6px;
+        }
+        .term-sidebar-title { font-size: 9px; letter-spacing: 2px; color: #3e6050; text-transform: uppercase; margin-bottom: 4px; }
+        .cmd-btn {
+            display: block; width: 100%; text-align: left;
+            background: transparent; border: none; color: #7fcfa5;
+            font-family: 'Courier New', monospace; font-size: 11px;
+            padding: 4px 7px; cursor: pointer; border-radius: 3px;
+            transition: background .15s;
+        }
+        .cmd-btn:hover { background: #1e3040; color: #a3c292; }
+        .cmd-btn .cb-key { color: #588157; margin-right: 5px; }
+        .term-main { flex: 1; display: flex; flex-direction: column; background: #0a1420; min-width: 0; }
+        .term-titlebar {
+            display: flex; align-items: center; gap: 5px;
+            padding: 6px 10px; background: #0f1f2e;
+            border-bottom: 1px solid #1e3040; flex-shrink: 0;
+        }
+        .dot { width: 9px; height: 9px; border-radius: 50%; }
+        .dot-r { background: #e06c6c; } .dot-y { background: #e5a450; } .dot-g { background: #588157; }
+        .term-label { font-size: 9px; color: #3e6050; margin-left: 4px; letter-spacing: 1px; }
+        #term {
+            flex: 1; padding: 10px 12px;
+            font-size: 11px; line-height: 1.5; color: #7fcfa5;
+            overflow-y: auto; max-height: 250px;
+        }
+        .t-line { margin: 1px 0; white-space: pre-wrap; }
+        .t-prompt { color: #588157; } .t-err { color: #e06c6c; }
+        .t-ok { color: #7fcfa5; } .t-muted { color: #3e6050; }
+        .t-white { color: #ecf0f1; } .t-gold { color: #e5a450; }
+        #inputRow {
+            display: flex; align-items: center;
+            padding: 6px 12px; border-top: 1px solid #1e3040;
+            background: #0a1420; flex-shrink: 0;
+        }
+        #tInput {
+            background: transparent; border: none; outline: none;
+            color: #fff; font-family: 'Courier New', monospace;
+            font-size: 11px; flex: 1; caret-color: #588157;
+        }
+        .cursor-blink { animation: cblink 1s step-end infinite; }
+        @keyframes cblink { 50% { opacity: 0; } }
+
+        /* Sort panel */
+        #sortCanvas { display: block; width: 100%; height: 280px; }
+        .s-controls {
+            display: flex; gap: 8px; padding: 10px 14px;
+            background: #1a252f; flex-wrap: wrap; align-items: center;
+        }
+        .s-controls button {
+            font-size: 10px; padding: 4px 12px;
+            background: transparent; border: 1px solid #588157;
+            color: #588157; cursor: pointer; border-radius: 4px;
+            letter-spacing: 1px; transition: background .2s;
+            font-family: 'Courier New', monospace;
+        }
+        .s-controls button:hover { background: #588157; color: #fff; }
+        .s-controls button:disabled { opacity: .3; cursor: not-allowed; }
+        .s-controls select {
+            background: #1a252f; color: #ecf0f1;
+            border: 1px solid #2a3d4d; padding: 3px 7px;
+            font-size: 10px; border-radius: 4px;
+            font-family: 'Courier New', monospace;
+        }
+        #sortStat { font-size: 10px; color: #7a9aaa; margin-left: auto; }
+        #muteBtn {
+            font-size: 10px; padding: 4px 10px;
+            background: transparent; border: 1px solid #7a9aaa;
+            color: #7a9aaa; cursor: pointer; border-radius: 4px;
+            letter-spacing: 1px; transition: all .2s;
+            font-family: 'Courier New', monospace;
+            flex: 0; margin: 5px 8px;
+        }
+        #muteBtn.muted { border-color: #e06c6c; color: #e06c6c; }
+    </style>
+</head>
+<body>
+
+    <canvas id="matrixCanvas"></canvas>
+
+    <div class="main-wrapper">
+        <aside class="dark-sidebar">
+            <div class="profile-frame">
+                <img src="Kép1.jpg" alt="Dominik" class="profile-img" title="Kattints rám!">
+            </div>
+
+            <div class="sidebar-info">
+                <h1 class="name">FEJES<br>DOMINIK</h1>
+                <p class="role">Informatikai Hallgató</p>
+
+                <div class="contact-group">
+                    <a href="https://www.facebook.com/profile.php?id=100011804527539" target="_blank">
+                        <i class="fab fa-facebook"></i>
+                        <div>
+                            <strong>Fejes Dominik</strong>
+                            <span>facebook.com/profile.php?id=...</span>
+                        </div>
+                    </a>
+                    <a href="https://www.instagram.com/egynyolchet_/" target="_blank">
+                        <i class="fab fa-instagram"></i>
+                        <div>
+                            <strong>@egynyolchet_</strong>
+                            <span>instagram.com/egynyolchet_</span>
+                        </div>
+                    </a>
+                    <a href="mailto:dominikthe@gmail.com">
+                        <i class="far fa-envelope"></i>
+                        <span>dominikthe@gmail.com</span>
+                    </a>
+					<a href="mailto:fejes.dominik@stud.uni-obuda.hu">
+						<i class="far fa-envelope"></i>
+						<span>fejes.dominik@stud.uni-obuda.hu</span>
+					</a>
+					<a href="https://github.com/egynyolchet">
+						<i class="fa-brands fa-github"></i>
+						<span>egynyolchet</span>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <section class="content-block">
+                <h2 class="serif-title">Rólam</h2>
+                <p class="profile-text">
+                    Fejes Dominik vagyok, az Óbudai Egyetem hallgatója. Nyitott vagyok az új technológiákra és az innovatív megoldásokra. Szívesen veszek részt közösségi projektekben és keresem a szakmai fejlődési lehetőségeket.
+                </p>
+            </section>
+
+            <section class="content-block">
+                <h2 class="serif-title">SZAKMAI TAPASZTALAT</h2>
+                <div class="experience-grid">
+                    <div class="exp-card">
+                        <div class="exp-header">
+                            <span class="date-tag">2023 — JELENLEG</span>
+                            <i class="fas fa-water icon"></i>
+                        </div>
+                        <h3>Medence felügyelő</h3>
+                        <p>Bogácsi Gyógy-és Strandfürdő</p>
+                    </div>
+                    <div class="exp-card">
+                        <div class="exp-header">
+                            <span class="date-tag">2019 — JELENLEG</span>
+                            <i class="fas fa-tree icon"></i>
+                        </div>
+                        <h3>Nyári Tábor felügyelő</h3>
+                        <p>Bogácsi Plébánia</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="content-block">
+                <h2 class="serif-title">TANULMÁNYOK</h2>
+                <div class="edu-list">
+                    <div class="edu-row main-edu">
+                        <span class="edu-year">2024</span>
+                        <div class="edu-img"><img src="uni1.jpg" alt="OE"></div>
+                        <div class="edu-info">
+                            <strong>Óbudai Egyetem</strong>
+                            <p>Neumann János Kar</p>
+                        </div>
+                        <div class="edu-sub-item">
+                            <div class="connector-arrow">
+                                <i class="fas fa-long-arrow-alt-right"></i>
+                            </div>
+                            <div class="sub-card">
+                                <span class="sub-year">2026</span>
+                                <div class="sub-img-wrapper">
+                                    <img src="hok.png" alt="HÖK">
+                                </div>
+                                <div class="sub-details">
+                                    <strong>HÖK</strong>
+                                    <p>Érdekvédelmi felelős</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="edu-row">
+                        <span class="edu-year">2023</span>
+                        <div class="edu-img"><img src="uni.png" alt="PPKE"></div>
+                        <div class="edu-info">
+                            <strong>Pázmány Péter Katolikus Egyetem</strong>
+                            <p>Információs Technológiai Kar</p>
+                        </div>
+                    </div>
+					<div class="edu-row">
+                        <span class="edu-year">2018</span>
+                        <div class="edu-img"><img src="andrassy.png" alt="PPKE"></div>
+                        <div class="edu-info">
+                            <strong>Andrássy György Katolikus Közgazdasági Technikum, Gimnázium és Kollégium</strong>
+                            <p>Nyelvi előkészítő</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ── JS SHOWCASE ── -->
+            <section class="content-block">
+                <h2 class="serif-title">Terminál Demo</h2>
+
+                <div id="showcase-app">
+                    <div class="tabs">
+                        <button class="tab active" onclick="switchTab('particles',this)">// Particle Field</button>
+                        <button class="tab" onclick="switchTab('terminal',this)">// Terminal</button>
+                        <button class="tab" onclick="switchTab('sort',this)">// Sort Viz</button>
+                        <button id="muteBtn" onclick="toggleMute()">SOUND ON</button>
+                    </div>
+
+                    <!-- PARTICLE PANEL -->
+                    <div id="panel-particles" class="panel active">
+                        <canvas id="particleCanvas"></canvas>
+                        <div class="p-controls">
+                            <label>GRAVITY <input type="range" id="gravSlider" min="-2" max="2" step="0.1" value="0"></label>
+                            <label>SPEED <input type="range" id="speedSlider" min="0.2" max="3" step="0.1" value="1"></label>
+                            <button onclick="spawnBurst()">BURST</button>
+                            <button onclick="toggleGravWell()">GRAVITY WELL</button>
+                            <button onclick="clearParticles()">CLEAR</button>
+                            <span id="pStat">0 particles</span>
+                        </div>
+                    </div>
+
+                    <!-- TERMINAL PANEL -->
+                    <div id="panel-terminal" class="panel">
+                        <div class="term-sidebar">
+                            <div class="term-sidebar-title">commands</div>
+                            <button class="cmd-btn" onclick="runCmdByName('help')"><span class="cb-key">$</span>help</button>
+                            <button class="cmd-btn" onclick="runCmdByName('about')"><span class="cb-key">$</span>about</button>
+                            <button class="cmd-btn" onclick="runCmdByName('skills')"><span class="cb-key">$</span>skills</button>
+                            <button class="cmd-btn" onclick="runCmdByName('whoami')"><span class="cb-key">$</span>whoami</button>
+                            <button class="cmd-btn" onclick="runCmdByName('ls')"><span class="cb-key">$</span>ls</button>
+                            <button class="cmd-btn" onclick="runCmdByName('date')"><span class="cb-key">$</span>date</button>
+                            <button class="cmd-btn" onclick="runCmdByName('clear')"><span class="cb-key">$</span>clear</button>
+                            <div style="margin-top:auto;font-size:9px;color:#2a4a3a;line-height:1.5;">type or click<br>a command</div>
+                        </div>
+                        <div class="term-main">
+                            <div class="term-titlebar">
+                                <div class="dot dot-r"></div>
+                                <div class="dot dot-y"></div>
+                                <div class="dot dot-g"></div>
+                                <span class="term-label">dominik@portfolio:~</span>
+                            </div>
+                            <div id="term">
+                                <div class="t-line t-gold">FEJES DOMINIK // terminal v1.0</div>
+                                <div class="t-line t-muted">────────────────────────────</div>
+                                <div class="t-line t-ok">Type <span class="t-white">help</span> or click a command.</div>
+                                <div class="t-line">&nbsp;</div>
+                            </div>
+                            <div id="inputRow">
+                                <span class="t-prompt" style="font-size:11px;white-space:nowrap;">dominik@portfolio:~$ </span>
+                                <input id="tInput" autocomplete="off" spellcheck="false">
+                                <span class="cursor-blink t-prompt">█</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SORT PANEL -->
+                    <div id="panel-sort" class="panel">
+                        <canvas id="sortCanvas"></canvas>
+                        <div class="s-controls">
+                            <select id="algoSelect">
+                                <option value="bubble">Bubble Sort</option>
+                                <option value="quick">Quick Sort</option>
+                                <option value="merge">Merge Sort</option>
+                                <option value="insertion">Insertion Sort</option>
+                            </select>
+                            <label style="font-size:10px;color:#7a9aaa;font-family:'Courier New',monospace;">
+                                SIZE <input type="range" id="sizeSlider" min="10" max="120" value="60" style="width:70px;accent-color:#588157;">
+                            </label>
+                            <button id="sortBtn" onclick="startSort()">RUN</button>
+                            <button onclick="shuffleArr()">SHUFFLE</button>
+                            <span id="sortStat">— comparisons: 0</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- ── END JS SHOWCASE ── -->
+
+        </main>
+    </div>
+
+    <!-- Matrix Easter Egg -->
+    <script>
+        const matrixCanvas = document.getElementById('matrixCanvas');
+        const mCtx = matrixCanvas.getContext('2d');
+        const profileImg = document.querySelector('.profile-img');
+        let matrixActive = false;
+
+        profileImg.addEventListener('click', () => {
+            matrixActive = !matrixActive;
+            matrixCanvas.style.display = matrixActive ? 'block' : 'none';
+            if (matrixActive) renderMatrix();
+        });
+
+        function resizeMatrix() { matrixCanvas.width = window.innerWidth; matrixCanvas.height = window.innerHeight; }
+        window.addEventListener('resize', resizeMatrix);
+        resizeMatrix();
+
+        const mLetters = "01";
+        const mFontSize = 16;
+        const mColumns = matrixCanvas.width / mFontSize;
+        const mDrops = Array(Math.floor(mColumns)).fill(1);
+
+        function drawMatrix() {
+            mCtx.fillStyle = 'rgba(255,255,255,0.1)';
+            mCtx.fillRect(0, 0, matrixCanvas.width, matrixCanvas.height);
+            mCtx.fillStyle = '#588157';
+            mCtx.font = mFontSize + 'px monospace';
+            for (let i = 0; i < mDrops.length; i++) {
+                const text = mLetters.charAt(Math.floor(Math.random() * mLetters.length));
+                mCtx.fillText(text, i * mFontSize, mDrops[i] * mFontSize);
+                if (mDrops[i] * mFontSize > matrixCanvas.height && Math.random() > 0.975) mDrops[i] = 0;
+                mDrops[i]++;
+            }
+        }
+        function renderMatrix() { if (!matrixActive) return; drawMatrix(); setTimeout(() => requestAnimationFrame(renderMatrix), 50); }
+    </script>
+
+    <!-- JS Showcase Script -->
+    <script>
+        // ─── AUDIO ENGINE ───
+        let audioCtx = null, muted = false;
+        function getAudio() { if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); if (audioCtx.state === 'suspended') audioCtx.resume(); return audioCtx; }
+        function toggleMute() { muted = !muted; const b = document.getElementById('muteBtn'); b.textContent = muted ? 'SOUND OFF' : 'SOUND ON'; b.classList.toggle('muted', muted); }
+        function playTone(freq, type, duration, volume, startFreq) { if (muted) return; try { const ac = getAudio(), osc = ac.createOscillator(), gain = ac.createGain(); osc.connect(gain); gain.connect(ac.destination); osc.type = type || 'sine'; if (startFreq) { osc.frequency.setValueAtTime(startFreq, ac.currentTime); osc.frequency.exponentialRampToValueAtTime(freq, ac.currentTime + duration * .6); } else osc.frequency.setValueAtTime(freq, ac.currentTime); gain.gain.setValueAtTime(volume || .15, ac.currentTime); gain.gain.exponentialRampToValueAtTime(.001, ac.currentTime + duration); osc.start(ac.currentTime); osc.stop(ac.currentTime + duration); } catch (e) {} }
+        function playNoise(duration, volume) { if (muted) return; try { const ac = getAudio(), bufSize = ac.sampleRate * duration, buf = ac.createBuffer(1, bufSize, ac.sampleRate), data = buf.getChannelData(0); for (let i = 0; i < bufSize; i++) data[i] = (Math.random() * 2 - 1) * .3; const src = ac.createBufferSource(); src.buffer = buf; const gain = ac.createGain(), filter = ac.createBiquadFilter(); filter.type = 'bandpass'; filter.frequency.value = 800; filter.Q.value = .5; src.connect(filter); filter.connect(gain); gain.connect(ac.destination); gain.gain.setValueAtTime(volume || .2, ac.currentTime); gain.gain.exponentialRampToValueAtTime(.001, ac.currentTime + duration); src.start(); src.stop(ac.currentTime + duration); } catch (e) {} }
+        function soundSpawn() { playTone(440 + Math.random() * 200, 'sine', .12, .08); }
+        function soundBurst() { [0, .05, .1, .18].forEach((t, i) => setTimeout(() => playTone(300 + i * 120, 'triangle', .25, .12), t * 1000)); setTimeout(() => playNoise(.15, .1), 50); }
+        function soundClear() { playTone(200, 'sawtooth', .3, .1, 600); }
+        function soundGravWell(on) { on ? playTone(80, 'sine', .4, .15, 200) : playTone(200, 'sine', .3, .1, 80); }
+        function soundTabSwitch() { playTone(660, 'triangle', .1, .1); }
+        function soundTypeKey(char) { playTone(200 + (char.charCodeAt(0) % 40) * 8, 'square', .06, .04); }
+        function soundCmdOk() { [523, 659, 784].forEach((f, i) => setTimeout(() => playTone(f, 'triangle', .15, .1), i * 60)); }
+        function soundCmdErr() { [300, 220].forEach((f, i) => setTimeout(() => playTone(f, 'sawtooth', .2, .12), i * 80)); }
+        function soundSortSwap(ratio) { playTone(150 + ratio * 600, 'sine', .04, .06); }
+        function soundSortDone() { [261, 329, 392, 523, 659, 784].forEach((f, i) => setTimeout(() => playTone(f, 'triangle', .2, .12), i * 50)); }
+        function soundShuffle() { playNoise(.2, .12); playTone(350, 'triangle', .15, .08); }
+
+        // ─── TAB SWITCHER ───
+        function switchTab(name, btn) {
+            soundTabSwitch();
+            document.querySelectorAll('#showcase-app .panel').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('#showcase-app .tab').forEach(t => t.classList.remove('active'));
+            document.getElementById('panel-' + name).classList.add('active');
+            btn.classList.add('active');
+            if (name === 'particles') initParticles();
+            if (name === 'sort') initSort();
+        }
+
+        // ─── PARTICLE ENGINE ───
+        let pCanvas, pCtx, particles = [], gravWell = false, mouseX = 0, mouseY = 0, pRaf;
+        const COLORS = ['#588157', '#3a5a40', '#a3c292', '#7fcfa5', '#e5a450', '#7a9aaa'];
+
+        class Particle {
+            constructor(x, y, vx, vy) {
+                this.x = x; this.y = y;
+                this.vx = vx !== undefined ? vx : (Math.random() - .5) * 4;
+                this.vy = vy !== undefined ? vy : (Math.random() - .5) * 4;
+                this.life = 1; this.decay = Math.random() * .008 + .003;
+                this.r = Math.random() * 3 + 1;
+                this.color = COLORS[Math.floor(Math.random() * COLORS.length)];
+                this.trail = [];
+            }
+            update(g, sp) {
+                const speed = parseFloat(sp || 1), grav = parseFloat(g || 0) * .05;
+                if (gravWell) { const dx = mouseX - this.x, dy = mouseY - this.y, dist = Math.sqrt(dx * dx + dy * dy) + 1; this.vx += dx / dist / dist * 200 * speed; this.vy += dy / dist / dist * 200 * speed; }
+                this.vy += grav; this.vx *= .99; this.vy *= .99;
+                this.trail.push({ x: this.x, y: this.y });
+                if (this.trail.length > 8) this.trail.shift();
+                this.x += this.vx * speed; this.y += this.vy * speed;
+                this.life -= this.decay;
+            }
+            draw(ctx) {
+                ctx.save();
+                for (let i = 0; i < this.trail.length; i++) { ctx.globalAlpha = (i / this.trail.length) * this.life * .3; ctx.fillStyle = this.color; ctx.beginPath(); ctx.arc(this.trail[i].x, this.trail[i].y, this.r * .5, 0, Math.PI * 2); ctx.fill(); }
+                ctx.globalAlpha = this.life; ctx.fillStyle = this.color;
+                ctx.beginPath(); ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2); ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        function initParticles() {
+            pCanvas = document.getElementById('particleCanvas');
+            if (!pCanvas) return;
+            pCtx = pCanvas.getContext('2d');
+            pCanvas.width = pCanvas.offsetWidth; pCanvas.height = pCanvas.offsetHeight;
+            pCanvas.addEventListener('mousemove', e => { const r = pCanvas.getBoundingClientRect(); mouseX = e.clientX - r.left; mouseY = e.clientY - r.top; });
+            pCanvas.addEventListener('click', e => { const r = pCanvas.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; for (let i = 0; i < 20; i++) particles.push(new Particle(x, y)); soundSpawn(); });
+            pCanvas.addEventListener('mousemove', e => { if (e.buttons !== 1) return; const r = pCanvas.getBoundingClientRect(); particles.push(new Particle(e.clientX - r.left, e.clientY - r.top)); if (Math.random() < .1) soundSpawn(); });
+            if (pRaf) cancelAnimationFrame(pRaf);
+            loopParticles();
+        }
+
+        function loopParticles() {
+            if (!pCanvas || !pCtx) return;
+            const g = document.getElementById('gravSlider').value, sp = document.getElementById('speedSlider').value;
+            pCtx.fillStyle = 'rgba(10,20,32,0.25)'; pCtx.fillRect(0, 0, pCanvas.width, pCanvas.height);
+            if (gravWell) { pCtx.save(); pCtx.fillStyle = 'rgba(88,129,87,0.15)'; pCtx.beginPath(); pCtx.arc(mouseX, mouseY, 60, 0, Math.PI * 2); pCtx.fill(); pCtx.restore(); }
+            particles = particles.filter(p => p.life > 0 && p.x > -50 && p.x < pCanvas.width + 50 && p.y > -50 && p.y < pCanvas.height + 50);
+            particles.forEach(p => { p.update(g, sp); p.draw(pCtx); });
+            document.getElementById('pStat').textContent = particles.length + ' particles';
+            pRaf = requestAnimationFrame(loopParticles);
+        }
+
+        function spawnBurst() { if (!pCanvas) initParticles(); const cx = pCanvas.width / 2, cy = pCanvas.height / 2; for (let i = 0; i < 80; i++) { const a = Math.random() * Math.PI * 2, s = Math.random() * 6 + 1; particles.push(new Particle(cx, cy, Math.cos(a) * s, Math.sin(a) * s)); } soundBurst(); }
+        function toggleGravWell() { gravWell = !gravWell; soundGravWell(gravWell); }
+        function clearParticles() { particles = []; soundClear(); }
+
+        // ─── TERMINAL ───
+        const commands = {
+            help: () => [{ c: 't-gold', t: 'AVAILABLE COMMANDS:' }, { c: 't-ok', t: '  about       — who is Dominik?' }, { c: 't-ok', t: '  skills      — tech stack' }, { c: 't-ok', t: '  whoami      — system user info' }, { c: 't-ok', t: '  ls          — list files' }, { c: 't-ok', t: '  date        — current date' }, { c: 't-ok', t: '  clear       — clear terminal' }],
+            about: () => [{ c: 't-white', t: '> Fejes Dominik' }, { c: '', t: '  Informatikai hallgató @ Óbudai Egyetem' }, { c: '', t: '  HÖK Érdekvédelmi felelős | Medence felügyelő' }, { c: 't-muted', t: '  "cognito ergo sum"' }],
+            skills: () => [{ c: 't-gold', t: 'TECH STACK:' }, { c: 't-ok', t: '  [■■■■■■■■■░]  C#' },{ c: 't-ok', t: '  [■■■■■■■■░░]  HTML / CSS' }, { c: 't-ok', t: '  [■■■■■■░░░░]  JavaScript' }, { c: 't-ok', t: '  [■■■■░░░░░░]  Python' }, { c: 't-ok', t: '  [■■■░░░░░░░]  Java' }, { c: 't-muted', t: '  Loading more skills...' }],
+            whoami: () => [{ c: 't-ok', t: '  dominik@portfolio — root access granted' }],
+            ls: () => [{ c: 't-ok', t: '  index.html   style.css   Kép1.jpg' }, { c: 't-ok', t: '  uni1.jpg     uni.png     hok.png' }, { c: 't-muted', t: '  [secrets.txt — permission denied]' }],
+            date: () => [{ c: 't-ok', t: '  ' + new Date().toLocaleString('hu-HU') }],
+            clear: () => '__clear__',
+        };
+
+        function runCmd(raw) {
+            const cmd = raw.trim().toLowerCase(), term = document.getElementById('term');
+            const line = txt => { const d = document.createElement('div'); d.className = 't-line'; d.innerHTML = txt; return d; };
+            term.appendChild(line(`<span class="t-prompt">$ </span><span class="t-white">${escHtml(raw)}</span>`));
+            if (cmd === '') return;
+            if (!commands[cmd]) { term.appendChild(line(`<span class="t-err">not found: ${escHtml(cmd)}</span>`)); soundCmdErr(); term.scrollTop = term.scrollHeight; return; }
+            const result = commands[cmd]();
+            if (result === '__clear__') { term.innerHTML = ''; soundClear(); return; }
+            result.forEach(r => term.appendChild(line(`<span class="${r.c || ''}">${r.t}</span>`)));
+            term.appendChild(line('&nbsp;'));
+            soundCmdOk();
+            term.scrollTop = term.scrollHeight;
+        }
+        function runCmdByName(name) { runCmd(name); }
+        function escHtml(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+        document.getElementById('tInput').addEventListener('keydown', e => {
+            if (e.key === 'Enter') { runCmd(e.target.value); e.target.value = ''; }
+            else if (e.key.length === 1) soundTypeKey(e.key);
+        });
+
+        // ─── SORT VISUALIZER ───
+        let sCanvas, sCtx, arr = [], sortRunning = false, comparisons = 0;
+        function initSort() { sCanvas = document.getElementById('sortCanvas'); if (!sCanvas) return; sCtx = sCanvas.getContext('2d'); sCanvas.width = sCanvas.offsetWidth; sCanvas.height = sCanvas.offsetHeight; if (!arr.length) shuffleArr(); else drawSort([], []); }
+        function shuffleArr() { if (!sCanvas) initSort(); if (sortRunning) return; const n = parseInt(document.getElementById('sizeSlider').value); arr = Array.from({ length: n }, (_, i) => Math.floor((i + 1) * (sCanvas.height - 20) / n)); for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; } comparisons = 0; document.getElementById('sortStat').textContent = '— comparisons: 0'; drawSort([], []); soundShuffle(); }
+        function drawSort(active, sorted) { if (!sCtx) return; const w = sCanvas.width, h = sCanvas.height, bw = w / arr.length; sCtx.fillStyle = '#0a1420'; sCtx.fillRect(0, 0, w, h); arr.forEach((v, i) => { sCtx.fillStyle = sorted.includes(i) ? '#588157' : active.includes(i) ? '#e5a450' : '#2a4a3a'; sCtx.fillRect(i * bw + .5, h - v, bw - 1, v); }); }
+        const sleep = ms => new Promise(r => setTimeout(r, ms));
+        async function startSort() {
+            if (sortRunning) return; sortRunning = true; document.getElementById('sortBtn').disabled = true; comparisons = 0;
+            const algo = document.getElementById('algoSelect').value, delay = Math.max(2, Math.floor(600 / arr.length)), n = arr.length, sorted = new Set(), h = sCanvas.height;
+            const compare = (a, b, ai) => { comparisons++; document.getElementById('sortStat').textContent = `— comparisons: ${comparisons}`; if (Math.random() < .3) soundSortSwap(arr[ai] / (h - 20)); return a > b; };
+            if (algo === 'bubble') { for (let i = 0; i < n - 1; i++) { for (let j = 0; j < n - i - 1; j++) { drawSort([j, j + 1], [...sorted]); await sleep(delay); if (compare(arr[j], arr[j + 1], j)) [arr[j], arr[j + 1]] = [arr[j + 1], arr[j]]; } sorted.add(n - 1 - i); } }
+            else if (algo === 'insertion') { for (let i = 1; i < n; i++) { let j = i; while (j > 0 && compare(arr[j - 1], arr[j], j)) { [arr[j], arr[j - 1]] = [arr[j - 1], arr[j]]; drawSort([j, j - 1], [...sorted]); await sleep(delay); j--; } sorted.add(i); } }
+            else if (algo === 'quick') { async function qsort(lo, hi) { if (lo >= hi) return; const pivot = arr[hi]; let i = lo - 1; for (let j = lo; j < hi; j++) { drawSort([j, hi], [...sorted]); await sleep(delay); comparisons++; document.getElementById('sortStat').textContent = `— comparisons: ${comparisons}`; if (Math.random() < .3) soundSortSwap(arr[j] / (h - 20)); if (arr[j] <= pivot) { i++; [arr[i], arr[j]] = [arr[j], arr[i]]; } } [arr[i + 1], arr[hi]] = [arr[hi], arr[i + 1]]; sorted.add(i + 1); await qsort(lo, i); await qsort(i + 2, hi); } await qsort(0, n - 1); }
+            else if (algo === 'merge') { async function merge(l, m, r) { const left = arr.slice(l, m + 1), right = arr.slice(m + 1, r + 1); let i = 0, j = 0, k = l; while (i < left.length && j < right.length) { comparisons++; document.getElementById('sortStat').textContent = `— comparisons: ${comparisons}`; drawSort([k], [...sorted]); await sleep(delay); if (Math.random() < .3) soundSortSwap(arr[k] / (h - 20)); if (left[i] <= right[j]) arr[k++] = left[i++]; else arr[k++] = right[j++]; } while (i < left.length) arr[k++] = left[i++]; while (j < right.length) arr[k++] = right[j++]; } async function msort(l, r) { if (l >= r) return; const m = Math.floor((l + r) / 2); await msort(l, m); await msort(m + 1, r); await merge(l, m, r); } await msort(0, n - 1); }
+            for (let i = 0; i < n; i++) sorted.add(i); drawSort([], [...sorted]); soundSortDone(); sortRunning = false; document.getElementById('sortBtn').disabled = false;
+        }
+
+        initParticles();
+    </script>
+
+</body>
+</html>

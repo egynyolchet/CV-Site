@@ -1,0 +1,58 @@
+:root {
+    --sidebar-bg: #1a252f;
+    --accent-green: #588157;
+    --text-light: #ecf0f1;
+    --text-dark: #2c3e50;
+    --border-color: #e0e0e0;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Inter', sans-serif; background: #f8f9fa; color: var(--text-dark); overflow-x: hidden; }
+
+#matrixCanvas { position: fixed; top: 0; left: 0; z-index: -1; display: none; background: rgba(255,255,255,0.9); }
+
+.main-wrapper { display: flex; min-height: 100vh; }
+
+/* Sidebar */
+.dark-sidebar { width: 280px; background: var(--sidebar-bg); color: var(--text-light); padding: 40px 20px; position: sticky; top: 0; height: 100vh; flex-shrink: 0; }
+.profile-img { width: 100%; border-radius: 8px; margin-bottom: 20px; cursor: pointer; transition: 0.3s; }
+.name { font-size: 2rem; font-weight: 800; line-height: 1; margin-bottom: 10px; }
+.role { color: var(--accent-green); text-transform: uppercase; font-size: 0.75rem; letter-spacing: 1px; margin-bottom: 30px; }
+.contact-group a { display: flex; align-items: center; color: var(--text-light); text-decoration: none; margin-bottom: 15px; font-size: 0.8rem; }
+.contact-group i { width: 30px; color: var(--accent-green); font-size: 1.1rem; }
+
+/* Main Content */
+.main-content { flex: 1; padding: 40px 50px; background: white; min-width: 0; }
+.serif-title { font-family: 'Playfair Display', serif; font-size: 1.8rem; margin-bottom: 25px; border-bottom: 2px solid #eee; padding-bottom: 5px; }
+.content-block { margin-bottom: 50px; }
+.profile-text { line-height: 1.6; color: #555; }
+
+/* Experience Grid */
+.experience-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.exp-card { border: 1px solid var(--border-color); padding: 20px; border-radius: 10px; }
+.exp-header { display: flex; justify-content: space-between; margin-bottom: 10px; }
+.date-tag { font-size: 0.7rem; font-weight: 700; color: #999; }
+.icon { color: var(--accent-green); font-size: 1.2rem; }
+
+/* Tanulmányok egy vonalban */
+.edu-row { display: flex; align-items: center; padding: 20px 0; border-bottom: 1px solid #f0f0f0; flex-wrap: nowrap; }
+.edu-year { background: #333; color: white; padding: 4px 10px; border-radius: 4px; font-size: 0.75rem; margin-right: 20px; flex-shrink: 0; }
+.edu-img { width: 50px; margin-right: 20px; flex-shrink: 0; }
+.edu-img img { width: 100%; height: auto; }
+.edu-info { width: 220px; flex-shrink: 0; }
+
+.edu-sub-item { display: flex; align-items: center; flex-shrink: 0; }
+.connector-arrow { font-size: 1.5rem; color: var(--accent-green); margin: 0 15px; }
+
+/* HÖK Kártya nagyobb logóval */
+.sub-card { position: relative; display: flex; align-items: center; background: #fff; border: 1px solid var(--border-color); padding: 12px 20px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); width: 320px; flex-shrink: 0; }
+.sub-year { position: absolute; top: -12px; left: 15px; background: #000; color: #fff; padding: 2px 8px; font-size: 0.65rem; font-weight: bold; border-radius: 4px; }
+.sub-img-wrapper { width: 55px; height: 55px; margin-right: 15px; flex-shrink: 0; }
+.sub-img-wrapper img { width: 100%; height: 100%; object-fit: contain; }
+.sub-details strong { font-size: 0.95rem; display: block; }
+.sub-details p { font-size: 0.8rem; color: var(--accent-green); margin: 0; }
+
+@media (max-width: 1200px) {
+    .edu-row { flex-wrap: wrap; }
+    .edu-sub-item { margin-top: 20px; padding-left: 70px; }
+}
