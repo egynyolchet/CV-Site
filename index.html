@@ -138,6 +138,17 @@
             flex: 0; margin: 5px 8px;
         }
         #muteBtn.muted { border-color: #e06c6c; color: #e06c6c; }
+
+        @media (max-width: 640px) {
+            #showcase-app .tabs { flex-wrap: wrap; }
+            #showcase-app .tab { flex: 1 1 30%; }
+            #muteBtn { flex: 1 1 100%; margin: 6px 8px 8px; }
+            #showcase-app #panel-terminal.active { flex-direction: column; }
+            .term-sidebar { width: auto; flex-direction: row; flex-wrap: wrap; border-right: none; border-bottom: 1px solid #1e3040; padding: 10px; }
+            .term-sidebar-title, .term-sidebar > div:last-child { display: none; }
+            .cmd-btn { width: auto; }
+            #tInput { font-size: 16px; } /* stops iOS zooming on focus */
+        }
     </style>
 </head>
 <body>
@@ -177,7 +188,7 @@
 						<i class="far fa-envelope"></i>
 						<span>fejes.dominik@stud.uni-obuda.hu</span>
 					</a>
-					<a href="https://github.com/egynyolchet">
+					<a href="https://github.com/egynyolchet" target="_blank">
 						<i class="fa-brands fa-github"></i>
 						<span>egynyolchet</span></a>
                 </div>
@@ -258,6 +269,27 @@
                         </div>
                     </div>
                 </div>
+            </section>
+
+            <section class="content-block" id="projektek">
+                <h2 class="serif-title">Projektek</h2>
+                <article class="project-card">
+                    <div class="project-visual" aria-hidden="true"><i class="fas fa-list-check"></i></div>
+                    <div class="project-body">
+                        <h3>Habit Tracker</h3>
+                        <p class="project-sub">Szokáskövető webalkalmazás</p>
+                        <p>Böngészőben futó szokáskövető alkalmazás, amellyel napról napra követheted a szokásaidat. Sima HTML, CSS és JavaScript alapokon készült, az adatokat a böngésző localStorage-ában tárolja, és asztali alkalmazásként (.exe) is elérhető.</p>
+                        <ul class="tags">
+                            <li>HTML</li>
+                            <li>CSS</li>
+                            <li>JavaScript</li>
+                            <li>localStorage</li>
+                        </ul>
+                        <a class="btn" href="https://github.com/egynyolchet/Habit-Tracker" target="_blank" rel="noopener">
+                            <i class="fa-brands fa-github"></i> Megnézem a GitHubon
+                        </a>
+                    </div>
+                </article>
             </section>
 
             <!-- ── JS SHOWCASE ── -->
