@@ -6,21 +6,21 @@
     <title>Fejes Dominik Portfolio</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
     <style>
         /* ── JS SHOWCASE SECTION ── */
         #showcase-app {
-            background: #111c24;
+            background: #15121f;
             color: #ecf0f1;
             font-family: 'Courier New', monospace;
             border-radius: 12px;
             overflow: hidden;
-            border: 1px solid #2a3d4d;
+            border: 1px solid #2c2545;
         }
         #showcase-app .tabs {
             display: flex;
-            background: #1a252f;
-            border-bottom: 1px solid #2a3d4d;
+            background: #1b1729;
+            border-bottom: 1px solid #2c2545;
         }
         #showcase-app .tab {
             flex: 1;
@@ -37,7 +37,7 @@
             border-bottom: 2px solid transparent;
             font-family: 'Courier New', monospace;
         }
-        #showcase-app .tab.active { color: #588157; border-bottom: 2px solid #588157; }
+        #showcase-app .tab.active { color: #9b7bff; border-bottom: 2px solid #9b7bff; }
         #showcase-app .panel { display: none; }
         #showcase-app .panel.active { display: block; }
 
@@ -45,18 +45,18 @@
         #particleCanvas { display: block; width: 100%; height: 280px; cursor: crosshair; }
         .p-controls {
             display: flex; gap: 8px; padding: 10px 14px;
-            background: #1a252f; flex-wrap: wrap; align-items: center;
+            background: #1b1729; flex-wrap: wrap; align-items: center;
         }
         .p-controls label { font-size: 10px; color: #7a9aaa; }
-        .p-controls input[type=range] { width: 80px; accent-color: #588157; }
+        .p-controls input[type=range] { width: 80px; accent-color: #9b7bff; }
         .p-controls button {
             font-size: 10px; padding: 4px 10px;
-            background: transparent; border: 1px solid #588157;
-            color: #588157; cursor: pointer; border-radius: 4px;
+            background: transparent; border: 1px solid #9b7bff;
+            color: #9b7bff; cursor: pointer; border-radius: 4px;
             letter-spacing: 1px; transition: background .2s;
             font-family: 'Courier New', monospace;
         }
-        .p-controls button:hover { background: #588157; color: #fff; }
+        .p-controls button:hover { background: #9b7bff; color: #fff; }
         #pStat { font-size: 10px; color: #7a9aaa; margin-left: auto; }
 
         /* Terminal panel */
@@ -74,8 +74,8 @@
             padding: 4px 7px; cursor: pointer; border-radius: 3px;
             transition: background .15s;
         }
-        .cmd-btn:hover { background: #1e3040; color: #a3c292; }
-        .cmd-btn .cb-key { color: #588157; margin-right: 5px; }
+        .cmd-btn:hover { background: #1e3040; color: #cbbcff; }
+        .cmd-btn .cb-key { color: #9b7bff; margin-right: 5px; }
         .term-main { flex: 1; display: flex; flex-direction: column; background: #0a1420; min-width: 0; }
         .term-titlebar {
             display: flex; align-items: center; gap: 5px;
@@ -83,7 +83,7 @@
             border-bottom: 1px solid #1e3040; flex-shrink: 0;
         }
         .dot { width: 9px; height: 9px; border-radius: 50%; }
-        .dot-r { background: #e06c6c; } .dot-y { background: #e5a450; } .dot-g { background: #588157; }
+        .dot-r { background: #e06c6c; } .dot-y { background: #e5a450; } .dot-g { background: #9b7bff; }
         .term-label { font-size: 9px; color: #3e6050; margin-left: 4px; letter-spacing: 1px; }
         #term {
             flex: 1; padding: 10px 12px;
@@ -91,7 +91,7 @@
             overflow-y: auto; max-height: 250px;
         }
         .t-line { margin: 1px 0; white-space: pre-wrap; }
-        .t-prompt { color: #588157; } .t-err { color: #e06c6c; }
+        .t-prompt { color: #9b7bff; } .t-err { color: #e06c6c; }
         .t-ok { color: #7fcfa5; } .t-muted { color: #3e6050; }
         .t-white { color: #ecf0f1; } .t-gold { color: #e5a450; }
         #inputRow {
@@ -102,7 +102,7 @@
         #tInput {
             background: transparent; border: none; outline: none;
             color: #fff; font-family: 'Courier New', monospace;
-            font-size: 11px; flex: 1; caret-color: #588157;
+            font-size: 11px; flex: 1; caret-color: #9b7bff;
         }
         .cursor-blink { animation: cblink 1s step-end infinite; }
         @keyframes cblink { 50% { opacity: 0; } }
@@ -111,20 +111,20 @@
         #sortCanvas { display: block; width: 100%; height: 280px; }
         .s-controls {
             display: flex; gap: 8px; padding: 10px 14px;
-            background: #1a252f; flex-wrap: wrap; align-items: center;
+            background: #1b1729; flex-wrap: wrap; align-items: center;
         }
         .s-controls button {
             font-size: 10px; padding: 4px 12px;
-            background: transparent; border: 1px solid #588157;
-            color: #588157; cursor: pointer; border-radius: 4px;
+            background: transparent; border: 1px solid #9b7bff;
+            color: #9b7bff; cursor: pointer; border-radius: 4px;
             letter-spacing: 1px; transition: background .2s;
             font-family: 'Courier New', monospace;
         }
-        .s-controls button:hover { background: #588157; color: #fff; }
+        .s-controls button:hover { background: #9b7bff; color: #fff; }
         .s-controls button:disabled { opacity: .3; cursor: not-allowed; }
         .s-controls select {
-            background: #1a252f; color: #ecf0f1;
-            border: 1px solid #2a3d4d; padding: 3px 7px;
+            background: #1b1729; color: #ecf0f1;
+            border: 1px solid #2c2545; padding: 3px 7px;
             font-size: 10px; border-radius: 4px;
             font-family: 'Courier New', monospace;
         }
@@ -138,132 +138,183 @@
             flex: 0; margin: 5px 8px;
         }
         #muteBtn.muted { border-color: #e06c6c; color: #e06c6c; }
+
+        @media (max-width: 640px) {
+            #showcase-app .tabs { flex-wrap: wrap; }
+            #showcase-app .tab { flex: 1 1 30%; }
+            #muteBtn { flex: 1 1 100%; margin: 6px 8px 8px; }
+            #showcase-app #panel-terminal.active { flex-direction: column; }
+            .term-sidebar { width: auto; flex-direction: row; flex-wrap: wrap; border-right: none; border-bottom: 1px solid #1e3040; padding: 10px; }
+            .term-sidebar-title, .term-sidebar > div:last-child { display: none; }
+            .cmd-btn { width: auto; }
+            #tInput { font-size: 16px; } /* stops iOS zooming on focus */
+        }
     </style>
 </head>
 <body>
 
     <canvas id="matrixCanvas"></canvas>
 
-    <div class="main-wrapper">
-        <aside class="dark-sidebar">
-            <div class="profile-frame">
-                <img src="Kép1.jpg" alt="Dominik" class="profile-img" title="Kattints rám!">
+    <header class="hero-wrap" id="top">
+        <div class="hero-lines" aria-hidden="true"></div>
+        <nav class="nav">
+            <a href="#top" class="nav-brand"><span class="nav-logo">FD</span>Fejes Dominik</a>
+            <div class="nav-links">
+                <a href="#top" class="active">Rólam</a>
+                <a href="#tapasztalat">Tapasztalat</a>
+                <a href="#tanulmanyok">Tanulmányok</a>
+                <a href="#projektek">Projektek</a>
+                <a href="#demo">Demo</a>
             </div>
+            <a class="btn btn-outline nav-cta" href="#kapcsolat">Kapcsolat</a>
+        </nav>
 
-            <div class="sidebar-info">
-                <h1 class="name">FEJES<br>DOMINIK</h1>
-                <p class="role">Informatikai Hallgató</p>
+        <section class="hero">
+            <span class="badge">Mérnökinformatikus Hallgató</span>
+            <h1 class="hero-title">Fejes Dominik</h1>
+            <p class="hero-lead">Óbudai Egyetem</p>
+            <div class="hero-actions">
+                <a class="btn btn-white" href="#projektek">Projektek <i class="fas fa-arrow-right"></i></a>
+                <a class="btn btn-dark" href="https://github.com/egynyolchet" target="_blank" rel="noopener">GitHub <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </section>
 
-                <div class="contact-group">
-                    <a href="https://www.facebook.com/profile.php?id=100011804527539" target="_blank">
-                        <i class="fab fa-facebook"></i>
-                        <div>
-                            <strong>Fejes Dominik</strong>
-                            <span>facebook.com/profile.php?id=...</span>
-                        </div>
-                    </a>
-                    <a href="https://www.instagram.com/egynyolchet_/" target="_blank">
-                        <i class="fab fa-instagram"></i>
-                        <div>
-                            <strong>@egynyolchet_</strong>
-                            <span>instagram.com/egynyolchet_</span>
-                        </div>
-                    </a>
-                    <a href="mailto:dominikthe@gmail.com">
-                        <i class="far fa-envelope"></i>
-                        <span>dominikthe@gmail.com</span>
-                    </a>
-			<a href="mailto:fejes.dominik@stud.uni-obuda.hu">
-						<i class="far fa-envelope"></i>
-						<span>fejes.dominik@stud.uni-obuda.hu</span>
-					</a>
-					<a href="https://github.com/egynyolchet">
-						<i class="fa-brands fa-github"></i>
-						<span>egynyolchet</span></a>
+        <!-- About card, styled like the template's dashboard mockup -->
+        <div class="mockup">
+            <div class="mockup-inner">
+                <aside class="mockup-side">
+                    <img src="Kép1.jpg" alt="Fejes Dominik" class="profile-img" title="Kattints rám!">
+                    <div class="mockup-menu">
+                        <a href="#top" class="on"><i class="far fa-user"></i> Rólam</a>
+                        <a href="#tapasztalat"><i class="fas fa-briefcase"></i> Tapasztalat</a>
+                        <a href="#tanulmanyok"><i class="fas fa-graduation-cap"></i> Tanulmányok</a>
+                        <a href="#projektek"><i class="fas fa-code"></i> Projektek</a>
+                    </div>
+                </aside>
+                <div class="mockup-main">
+                    <h2>Rólam</h2>
+                    <p>Fejes Dominik vagyok, az Óbudai Egyetem hallgatója. Nyitott vagyok az új technológiákra és az innovatív megoldásokra. Szívesen veszek részt közösségi projektekben és keresem a szakmai fejlődési lehetőségeket.</p>
+                    <div class="stats">
+                        <div class="stat"><span>Egyetem</span><strong>Óbudai Egyetem</strong></div>
+                        <div class="stat"><span>Kar</span><strong>Neumann János Kar</strong></div>
+                        <div class="stat"><span>HÖK</span><strong>Érdekvédelmi felelős</strong></div>
+                    </div>
                 </div>
             </div>
-        </aside>
+        </div>
+    </header>
 
-        <main class="main-content">
-            <section class="content-block">
-                <h2 class="serif-title">Rólam</h2>
-                <p class="profile-text">
-                    Fejes Dominik vagyok, az Óbudai Egyetem hallgatója. Nyitott vagyok az új technológiákra és az innovatív megoldásokra. Szívesen veszek részt közösségi projektekben és keresem a szakmai fejlődési lehetőségeket.
-                </p>
-            </section>
-
-            <section class="content-block">
-                <h2 class="serif-title">SZAKMAI TAPASZTALAT</h2>
-                <div class="experience-grid">
-                    <div class="exp-card">
-                        <div class="exp-header">
-                            <span class="date-tag">2023 — JELENLEG</span>
-                            <i class="fas fa-water icon"></i>
-                        </div>
+    <main>
+        <!-- EXPERIENCE -->
+        <section class="section" id="tapasztalat">
+            <div class="section-head">
+                <span class="pill">Karrier</span>
+                <h2>Szakmai tapasztalat</h2>
+            </div>
+            <div class="panel-card">
+                <div class="row">
+                    <div class="avatar"><i class="fas fa-water"></i></div>
+                    <div class="row-text">
                         <h3>Medence felügyelő</h3>
                         <p>Bogácsi Gyógy-és Strandfürdő</p>
                     </div>
-                    <div class="exp-card">
-                        <div class="exp-header">
-                            <span class="date-tag">2019 — JELENLEG</span>
-                            <i class="fas fa-tree icon"></i>
-                        </div>
+                    <span class="date-tag">2023 — JELENLEG</span>
+                </div>
+                <div class="row">
+                    <div class="avatar"><i class="fas fa-tree"></i></div>
+                    <div class="row-text">
                         <h3>Nyári Tábor felügyelő</h3>
                         <p>Bogácsi Plébánia</p>
                     </div>
+                    <span class="date-tag">2019 — JELENLEG</span>
                 </div>
-            </section>
+            </div>
+        </section>
 
-            <section class="content-block">
-                <h2 class="serif-title">TANULMÁNYOK</h2>
-                <div class="edu-list">
-                    <div class="edu-row main-edu">
-                        <span class="edu-year">2024</span>
-                        <div class="edu-img"><img src="uni1.jpg" alt="OE"></div>
-                        <div class="edu-info">
-                            <strong>Óbudai Egyetem</strong>
-                            <p>Neumann János Kar</p>
-                        </div>
-                        <div class="edu-sub-item">
-                            <div class="connector-arrow">
-                                <i class="fas fa-long-arrow-alt-right"></i>
-                            </div>
-                            <div class="sub-card">
-                                <span class="sub-year">2026</span>
-                                <div class="sub-img-wrapper">
-                                    <img src="hok.png" alt="HÖK">
-                                </div>
-                                <div class="sub-details">
-                                    <strong>HÖK</strong>
-                                    <p>Érdekvédelmi felelős</p>
-                                </div>
-                            </div>
+        <!-- EDUCATION -->
+        <section class="section" id="tanulmanyok">
+            <div class="section-head">
+                <span class="pill">Oktatás</span>
+                <h2>Tanulmányok</h2>
+            </div>
+            <div class="panel-card edu-list">
+                <article class="row edu-card">
+                    <span class="edu-year">2024</span>
+                    <div class="edu-logo"><img src="uni1.png" alt="Óbudai Egyetem"></div>
+                    <div class="edu-info">
+                        <h3>Óbudai Egyetem</h3>
+                        <p>Neumann János Kar</p>
+                    </div>
+                    <div class="sub-card">
+                        <span class="sub-year">2026</span>
+                        <div class="edu-logo edu-logo-sm"><img src="hok.png" alt="HÖK"></div>
+                        <div>
+                            <strong>HÖK</strong>
+                            <p>Érdekvédelmi felelős</p>
                         </div>
                     </div>
-
-                    <div class="edu-row">
-                        <span class="edu-year">2023</span>
-                        <div class="edu-img"><img src="uni.png" alt="PPKE"></div>
-                        <div class="edu-info">
-                            <strong>Pázmány Péter Katolikus Egyetem</strong>
-                            <p>Információs Technológiai Kar</p>
-                        </div>
+                </article>
+                <article class="row edu-card">
+                    <span class="edu-year">2023</span>
+                    <div class="edu-logo"><img src="uni.png" alt="PPKE"></div>
+                    <div class="edu-info">
+                        <h3>Pázmány Péter Katolikus Egyetem</h3>
+                        <p>Információs Technológiai Kar</p>
                     </div>
-					<div class="edu-row">
-                        <span class="edu-year">2018</span>
-                        <div class="edu-img"><img src="andrassy.png" alt="PPKE"></div>
-                        <div class="edu-info">
-                            <strong>Andrássy György Katolikus Közgazdasági Technikum, Gimnázium és Kollégium</strong>
-                            <p>Nyelvi előkészítő</p>
-                        </div>
+                </article>
+                <article class="row edu-card">
+                    <span class="edu-year">2018</span>
+                    <div class="edu-logo"><img src="andrassy.png" alt="Andrássy"></div>
+                    <div class="edu-info">
+                        <h3>Andrássy György Katolikus Közgazdasági Technikum, Gimnázium és Kollégium</h3>
+                        <p>Nyelvi előkészítő</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- PROJECTS -->
+        <section class="section" id="projektek">
+            <div class="section-head">
+                <span class="pill">Munkáim</span>
+                <h2>Projektek</h2>
+            </div>
+            <article class="panel-card project-card">
+                <div class="project-visual" aria-hidden="true">
+                    <div class="mock">
+                        <div class="mock-row done"><span></span>Reggeli futás</div>
+                        <div class="mock-row done"><span></span>Olvasás 20 perc</div>
+                        <div class="mock-row"><span></span>Víz 2 liter</div>
                     </div>
                 </div>
-            </section>
+                <div class="project-body">
+                    <span class="pill pill-soft">Webalkalmazás</span>
+                    <h3><a href="https://habittracker187.netlify.app/" target="_blank" rel="noopener">Habit Tracker</a></h3>
+                    <p>Böngészőben futó szokáskövető alkalmazás, amellyel napról napra követheted a szokásaidat. Sima HTML, CSS és JavaScript alapokon készült, az adatokat a böngésző localStorage-ában tárolja, és asztali alkalmazásként (.exe) is elérhető.</p>
+                    <ul class="tags">
+                        <li>HTML</li>
+                        <li>CSS</li>
+                        <li>JavaScript</li>
+                        <li>localStorage</li>
+                    </ul>
+                    <div class="project-actions">
+                        <a class="btn btn-white" href="https://habittracker187.netlify.app/" target="_blank" rel="noopener">
+                            Weboldal <i class="fas fa-arrow-up-right-from-square"></i>
+                        </a>
+                        <a class="btn btn-outline" href="https://github.com/egynyolchet/Habit-Tracker" target="_blank" rel="noopener">
+                            <i class="fa-brands fa-github"></i> Megnézem a GitHubon
+                        </a>
+                    </div>
+                </div>
+            </article>
+        </section>
 
-            <!-- ── JS SHOWCASE ── -->
-            <section class="content-block">
-                <h2 class="serif-title">Terminál Demo</h2>
-
+        <!-- ── JS SHOWCASE ── -->
+        <section class="section" id="demo">
+            <div class="section-head">
+                <span class="pill">Interaktív</span>
+                <h2>Terminál Demo</h2>
+            </div>
                 <div id="showcase-app">
                     <div class="tabs">
                         <button class="tab active" onclick="switchTab('particles',this)">// Particle Field</button>
@@ -330,7 +381,7 @@
                                 <option value="insertion">Insertion Sort</option>
                             </select>
                             <label style="font-size:10px;color:#7a9aaa;font-family:'Courier New',monospace;">
-                                SIZE <input type="range" id="sizeSlider" min="10" max="120" value="60" style="width:70px;accent-color:#588157;">
+                                SIZE <input type="range" id="sizeSlider" min="10" max="120" value="60" style="width:70px;accent-color:#9b7bff;">
                             </label>
                             <button id="sortBtn" onclick="startSort()">RUN</button>
                             <button onclick="shuffleArr()">SHUFFLE</button>
@@ -338,11 +389,28 @@
                         </div>
                     </div>
                 </div>
-            </section>
-            <!-- ── END JS SHOWCASE ── -->
+        </section>
+        <!-- ── END JS SHOWCASE ── -->
 
-        </main>
-    </div>
+        <!-- CONTACT -->
+        <section class="section" id="kapcsolat">
+            <div class="panel-card contact-box">
+                <div class="section-head">
+                    <span class="pill">Kapcsolat</span>
+                    <h2>Lépjünk kapcsolatba</h2>
+                </div>
+                <div class="contact-grid">
+                    <a href="mailto:dominikthe@gmail.com"><i class="far fa-envelope"></i><span>dominikthe@gmail.com</span></a>
+                    <a href="mailto:fejes.dominik@stud.uni-obuda.hu"><i class="far fa-envelope"></i><span>fejes.dominik@stud.uni-obuda.hu</span></a>
+                    <a href="https://github.com/egynyolchet" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i><span>egynyolchet</span></a>
+                    <a href="https://www.instagram.com/egynyolchet_/" target="_blank" rel="noopener"><i class="fab fa-instagram"></i><span><strong>@egynyolchet_</strong> instagram.com/egynyolchet_</span></a>
+                    <a href="https://www.facebook.com/profile.php?id=100011804527539" target="_blank" rel="noopener"><i class="fab fa-facebook"></i><span><strong>Fejes Dominik</strong> facebook.com/profile.php?id=...</span></a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">© Fejes Dominik</footer>
 
     <!-- Matrix Easter Egg -->
     <script>
@@ -367,9 +435,9 @@
         const mDrops = Array(Math.floor(mColumns)).fill(1);
 
         function drawMatrix() {
-            mCtx.fillStyle = 'rgba(255,255,255,0.1)';
+            mCtx.fillStyle = 'rgba(8,11,20,0.12)';
             mCtx.fillRect(0, 0, matrixCanvas.width, matrixCanvas.height);
-            mCtx.fillStyle = '#588157';
+            mCtx.fillStyle = '#9b7bff';
             mCtx.font = mFontSize + 'px monospace';
             for (let i = 0; i < mDrops.length; i++) {
                 const text = mLetters.charAt(Math.floor(Math.random() * mLetters.length));
@@ -414,7 +482,7 @@
 
         // ─── PARTICLE ENGINE ───
         let pCanvas, pCtx, particles = [], gravWell = false, mouseX = 0, mouseY = 0, pRaf;
-        const COLORS = ['#588157', '#3a5a40', '#a3c292', '#7fcfa5', '#e5a450', '#7a9aaa'];
+        const COLORS = ['#9b7bff', '#6b52d6', '#cbbcff', '#7fcfa5', '#e5a450', '#7a9aaa'];
 
         class Particle {
             constructor(x, y, vx, vy) {
@@ -460,7 +528,7 @@
             if (!pCanvas || !pCtx) return;
             const g = document.getElementById('gravSlider').value, sp = document.getElementById('speedSlider').value;
             pCtx.fillStyle = 'rgba(10,20,32,0.25)'; pCtx.fillRect(0, 0, pCanvas.width, pCanvas.height);
-            if (gravWell) { pCtx.save(); pCtx.fillStyle = 'rgba(88,129,87,0.15)'; pCtx.beginPath(); pCtx.arc(mouseX, mouseY, 60, 0, Math.PI * 2); pCtx.fill(); pCtx.restore(); }
+            if (gravWell) { pCtx.save(); pCtx.fillStyle = 'rgba(155,123,255,0.15)'; pCtx.beginPath(); pCtx.arc(mouseX, mouseY, 60, 0, Math.PI * 2); pCtx.fill(); pCtx.restore(); }
             particles = particles.filter(p => p.life > 0 && p.x > -50 && p.x < pCanvas.width + 50 && p.y > -50 && p.y < pCanvas.height + 50);
             particles.forEach(p => { p.update(g, sp); p.draw(pCtx); });
             document.getElementById('pStat').textContent = particles.length + ' particles';
@@ -474,10 +542,10 @@
         // ─── TERMINAL ───
         const commands = {
             help: () => [{ c: 't-gold', t: 'AVAILABLE COMMANDS:' }, { c: 't-ok', t: '  about       — who is Dominik?' }, { c: 't-ok', t: '  skills      — tech stack' }, { c: 't-ok', t: '  whoami      — system user info' }, { c: 't-ok', t: '  ls          — list files' }, { c: 't-ok', t: '  date        — current date' }, { c: 't-ok', t: '  clear       — clear terminal' }],
-            about: () => [{ c: 't-white', t: '> Fejes Dominik' }, { c: '', t: '  Informatikai hallgató @ Óbudai Egyetem' }, { c: '', t: '  HÖK Érdekvédelmi felelős | Medence felügyelő' }, { c: 't-muted', t: '  "cognito ergo sum"' }],
+            about: () => [{ c: 't-white', t: '> Fejes Dominik' }, { c: '', t: '  Mérnökinformatikus hallgató @ Óbudai Egyetem' }, { c: '', t: '  HÖK Érdekvédelmi felelős | Medence felügyelő' }, { c: 't-muted', t: '  "cognito ergo sum"' }],
             skills: () => [{ c: 't-gold', t: 'TECH STACK:' }, { c: 't-ok', t: '  [■■■■■■■■■░]  C#' },{ c: 't-ok', t: '  [■■■■■■■■░░]  HTML / CSS' }, { c: 't-ok', t: '  [■■■■■■░░░░]  JavaScript' }, { c: 't-ok', t: '  [■■■■░░░░░░]  Python' }, { c: 't-ok', t: '  [■■■░░░░░░░]  Java' }, { c: 't-muted', t: '  Loading more skills...' }],
             whoami: () => [{ c: 't-ok', t: '  dominik@portfolio — root access granted' }],
-            ls: () => [{ c: 't-ok', t: '  index.html   style.css   Kép1.jpg' }, { c: 't-ok', t: '  uni1.jpg     uni.png     hok.png' }, { c: 't-muted', t: '  [secrets.txt — permission denied]' }],
+            ls: () => [{ c: 't-ok', t: '  index.html   style.css   Kép1.jpg' }, { c: 't-ok', t: '  uni1.png     uni.png     hok.png' }, { c: 't-muted', t: '  [secrets.txt — permission denied]' }],
             date: () => [{ c: 't-ok', t: '  ' + new Date().toLocaleString('hu-HU') }],
             clear: () => '__clear__',
         };
@@ -506,7 +574,7 @@
         let sCanvas, sCtx, arr = [], sortRunning = false, comparisons = 0;
         function initSort() { sCanvas = document.getElementById('sortCanvas'); if (!sCanvas) return; sCtx = sCanvas.getContext('2d'); sCanvas.width = sCanvas.offsetWidth; sCanvas.height = sCanvas.offsetHeight; if (!arr.length) shuffleArr(); else drawSort([], []); }
         function shuffleArr() { if (!sCanvas) initSort(); if (sortRunning) return; const n = parseInt(document.getElementById('sizeSlider').value); arr = Array.from({ length: n }, (_, i) => Math.floor((i + 1) * (sCanvas.height - 20) / n)); for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; } comparisons = 0; document.getElementById('sortStat').textContent = '— comparisons: 0'; drawSort([], []); soundShuffle(); }
-        function drawSort(active, sorted) { if (!sCtx) return; const w = sCanvas.width, h = sCanvas.height, bw = w / arr.length; sCtx.fillStyle = '#0a1420'; sCtx.fillRect(0, 0, w, h); arr.forEach((v, i) => { sCtx.fillStyle = sorted.includes(i) ? '#588157' : active.includes(i) ? '#e5a450' : '#2a4a3a'; sCtx.fillRect(i * bw + .5, h - v, bw - 1, v); }); }
+        function drawSort(active, sorted) { if (!sCtx) return; const w = sCanvas.width, h = sCanvas.height, bw = w / arr.length; sCtx.fillStyle = '#0a1420'; sCtx.fillRect(0, 0, w, h); arr.forEach((v, i) => { sCtx.fillStyle = sorted.includes(i) ? '#9b7bff' : active.includes(i) ? '#e5a450' : '#2a4a3a'; sCtx.fillRect(i * bw + .5, h - v, bw - 1, v); }); }
         const sleep = ms => new Promise(r => setTimeout(r, ms));
         async function startSort() {
             if (sortRunning) return; sortRunning = true; document.getElementById('sortBtn').disabled = true; comparisons = 0;
