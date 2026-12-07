@@ -172,3 +172,4 @@ main { position: relative; z-index: 1; max-width: 1120px; margin: 0 auto; paddin
     .project-body h3 { font-size: 1.9rem; }
     .contact-box { padding: 34px 16px; }
 }
+.project-actions { display: flex; flex-wrap: wrap; gap: 12px; }
