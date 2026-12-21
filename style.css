@@ -114,6 +114,7 @@ main { position: relative; z-index: 1; max-width: 1120px; margin: 0 auto; paddin
 /* ── Project (glow card) ── */
 .project-card { display: grid; grid-template-columns: 1fr 1.15fr; gap: 34px; align-items: center; padding: 34px 34px 40px; }
 .project-card::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 55%; background: linear-gradient(180deg, transparent, rgba(155,123,255,.25) 55%, rgba(155,123,255,.75)); pointer-events: none; }
+.project-card + .project-card { margin-top: 24px; }
 .project-card > * { position: relative; z-index: 1; }
 .mock { display: flex; flex-direction: column; gap: 14px; }
 .mock-row { display: flex; align-items: center; gap: 16px; padding: 16px 18px; border-radius: 12px; background: var(--row); font-size: 1.1rem; color: var(--muted); }
